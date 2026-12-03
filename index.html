@@ -2542,49 +2542,45 @@ function aggiornaCatalogo() {
 
  
 
-// PRIMA DELLA DATA DI NASCITA
-if (adesso < dataInizio) {
 
-    const differenza = dataInizio.getTime() - adesso.getTime();
+        // PRIMA DELLA DATA DI NASCITA
 
-    const giorni = Math.ceil(
-        differenza / (1000 * 60 * 60 * 24)
-    );
+        if (adesso < dataInizio) {
 
-    const adozioneAnticipata =
-        prodotto.dataset.adozioneAnticipata === "true";
+            const differenza = dataInizio.getTime() - adesso.getTime();
 
-    timer.innerHTML = `
-        <div class="timer-titolo">MR.BURN · IN ATTESA</div>
-        <div class="timer-messaggio">
-            ${adozioneAnticipata
-                ? "PUOI SALVARLA PRIMA CHE NASCA."
-                : "NON ANCORA DISPONIBILE"}
-        </div>
-        <div class="timer-giorno">
-            DISPONIBILE TRA ${giorni} GIORNI
-        </div>
-        ${adozioneAnticipata
-            ? '<div class="timer-messaggio">IL CONTO ALLA ROVESCIA NON È ANCORA INIZIATO.</div>'
-            : ""}
-    `;
+            const giorni = Math.ceil(
+                differenza / (1000 * 60 * 60 * 24)
+            );
 
-    timer.classList.remove("giorno-zero", "scaduto");
-    timer.classList.add("non-disponibile");
+            const adozioneAnticipata =
+                prodotto.dataset.adozioneAnticipata === "true";
 
-    if (adozioneAnticipata) {
+            timer.innerHTML = `
+                <div class="timer-titolo">MR.BURN · IN ATTESA</div>
+                <div class="timer-messaggio">
+                    ${adozioneAnticipata
+                        ? "PUOI SALVARLA PRIMA CHE NASCA."
+                        : "NON ANCORA DISPONIBILE"}
+                </div>
+                <div class="timer-giorno">
+                    DISPONIBILE TRA ${giorni} GIORNI
+                </div>
+            `;
 
-        pulsante.classList.remove("disabilitato");
-        pulsante.textContent = "SALVARLA PRIMA CHE NASCA";
+            timer.classList.remove("giorno-zero", "scaduto");
+            timer.classList.add("non-disponibile");
 
-    } else {
+            if (adozioneAnticipata) {
+                pulsante.classList.remove("disabilitato");
+                pulsante.textContent = "SALVARLA PRIMA CHE NASCA";
+            } else {
+                pulsante.classList.add("disabilitato");
+            }
 
-        pulsante.classList.add("disabilitato");
-
-    }
-
-    return;
-}
+            return;
+        }
+ 
         
 
         // DOPO LA SCADENZA
