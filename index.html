@@ -1802,13 +1802,7 @@ header.hero {
         >
             Data di morte: 01/11/2026
         </div>
-       <p
-            class="descrizione"
-            id="descrizioneOperaCenere"
-        >
-            Opera che ha concluso il proprio ciclo vitale
-            ed è diventata cenere.
-        </p>
+   
     </div>
 
 </article>
@@ -1942,6 +1936,29 @@ header.hero {
     }
 
 }
+    /* TITOLO OPERE DOPO IL FUOCO */
+
+.titolo-opere-bruciate {
+    text-align: center;
+    margin: 20px auto 25px;
+    padding: 0 15px;
+}
+
+.titolo-opere-bruciate h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.titolo-opere-bruciate p {
+    text-align: center;
+    margin: 0 auto 15px;
+    color: #b9b1a8;
+    font-style: italic;
+}
+
+.linea-opere {
+    margin: 15px auto;
+}
 </style>
 
 
@@ -1951,51 +1968,32 @@ header.hero {
 
 <script>
 
-// ================================================
+ // ================================================
 // ELENCO DI TUTTE LE OPERE BRUCIATE
 // ================================================
-
-// PER AGGIUNGERE UN'OPERA:
-// Copia un blocco e modifica foto, titolo e date.
 
 const opereCenere = [
 
     {
         foto: "Foto Vacum DK1.webp",
-
         titolo: "Opera Vacum DK1",
-
-        descrizione: "Opera che ha concluso il proprio ciclo vitale ed è diventata cenere.",
-
         nascita: "01/10/2026",
-
         morte: "01/11/2026",
         nascosta: false
-    
     },
 
     {
         foto: "Peni kiwi.webp",
-
         titolo: "Opera Peni Kiwi",
-
-        descrizione: "Opera che ha concluso il proprio ciclo vitale ed è diventata cenere.",
-
         nascita: "03/11/2026",
-
         morte: "03/12/2026",
         nascosta: true
     },
 
     {
         foto: "Vacum Ratto delle Sabine.webp",
-
         titolo: "Opera Vacum Ratto delle Sabine",
-
-        descrizione: "Opera che ha concluso il proprio ciclo vitale ed è diventata cenere.",
-
         nascita: "02/12/2026",
-
         morte: "01/01/2027",
         nascosta: true
     }
