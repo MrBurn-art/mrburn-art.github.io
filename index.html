@@ -1169,8 +1169,7 @@ header.hero {
         data-inizio="2026-11-16"
    
     >
-
-
+ 
      <img
     class="foto-prodotto"
     src="Peni kiwi.webp"
@@ -1245,7 +1244,11 @@ header.hero {
         data-inizio="2026-12-17"
      
     >
-
+<article
+    class="prodotto"
+    data-inizio="2026-12-17"
+    data-adozione-anticipata="true"
+>
 
         <img
             class="foto-prodotto"
@@ -1317,7 +1320,11 @@ header.hero {
         data-inizio="2027-01-10"
      
     >
-
+<article
+    class="prodotto"
+    data-inizio="2026-12-17"
+    data-adozione-anticipata="true"
+>
 
         <img
             class="foto-prodotto"
@@ -1386,7 +1393,11 @@ header.hero {
         data-inizio="2027-02-12"
      
     >
-
+<article
+    class="prodotto"
+    data-inizio="2026-12-17"
+    data-adozione-anticipata="true"
+>
 
         <img
             class="foto-prodotto"
@@ -1457,7 +1468,11 @@ header.hero {
      
     >
 
-
+<article
+    class="prodotto"
+    data-inizio="2026-12-17"
+    data-adozione-anticipata="true"
+>
         <img
             class="foto-prodotto"
             src="Red Dick.webp"
@@ -1526,7 +1541,11 @@ header.hero {
         data-inizio="2027-04-13"
      
     >
-
+<article
+    class="prodotto"
+    data-inizio="2026-12-17"
+    data-adozione-anticipata="true"
+>
 
         <img
             class="foto-prodotto"
@@ -1595,7 +1614,11 @@ header.hero {
         data-inizio="2027-05-15"
      
     >
-
+<article
+    class="prodotto"
+    data-inizio="2026-12-17"
+    data-adozione-anticipata="true"
+>
 
         <img
             class="foto-prodotto"
@@ -2517,28 +2540,52 @@ function aggiornaCatalogo() {
 
         if (!timer || !pulsante) return;
 
-        // PRIMA DELLA DATA DI INIZIO
+ 
 
-        if (adesso < dataInizio) {
+// PRIMA DELLA DATA DI NASCITA
+if (adesso < dataInizio) {
 
-            const differenza = dataInizio.getTime() - adesso.getTime();
+    const differenza = dataInizio.getTime() - adesso.getTime();
 
-            const giorni = Math.ceil(
-                differenza / (1000 * 60 * 60 * 24)
-            );
+    const giorni = Math.ceil(
+        differenza / (1000 * 60 * 60 * 24)
+    );
 
-            timer.innerHTML = `
-                <div class="timer-titolo">MR.BURN · IN ATTESA</div>
-                <div class="timer-messaggio">NON ANCORA DISPONIBILE</div>
-                <div class="timer-giorno">DISPONIBILE TRA ${giorni} GIORNI</div>
-            `;
+    const adozioneAnticipata =
+        prodotto.dataset.adozioneAnticipata === "true";
 
-            timer.classList.remove("giorno-zero", "scaduto");
-            timer.classList.add("non-disponibile");
-            pulsante.classList.add("disabilitato");
+    timer.innerHTML = `
+        <div class="timer-titolo">MR.BURN · IN ATTESA</div>
+        <div class="timer-messaggio">
+            ${adozioneAnticipata
+                ? "PUOI SALVARLA PRIMA CHE NASCA."
+                : "NON ANCORA DISPONIBILE"}
+        </div>
+        <div class="timer-giorno">
+            DISPONIBILE TRA ${giorni} GIORNI
+        </div>
+        ${adozioneAnticipata
+            ? '<div class="timer-messaggio">IL CONTO ALLA ROVESCIA NON È ANCORA INIZIATO.</div>'
+            : ""}
+    `;
 
-            return;
-        }
+    timer.classList.remove("giorno-zero", "scaduto");
+    timer.classList.add("non-disponibile");
+
+    if (adozioneAnticipata) {
+
+        pulsante.classList.remove("disabilitato");
+        pulsante.textContent = "SALVARLA PRIMA CHE NASCA";
+
+    } else {
+
+        pulsante.classList.add("disabilitato");
+
+    }
+
+    return;
+}
+        
 
         // DOPO LA SCADENZA
 
@@ -2657,9 +2704,11 @@ if (giorno === 0) {
             </div>
         `;
 
-        // PULSANTE ATTIVO
+// PULSANTE ATTIVO DOPO LA NASCITA
 
-        pulsante.classList.remove("disabilitato");
+pulsante.classList.remove("disabilitato");
+
+pulsante.textContent = "VOGLIO ADOTTARLA";
 
     });
 
