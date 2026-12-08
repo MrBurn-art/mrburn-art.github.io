@@ -2702,27 +2702,17 @@ function aggiornaCatalogo() {
             const adozioneAnticipata =
                 prodotto.dataset.adozioneAnticipata === "true";
 
+ 
 timer.innerHTML = `
     <div class="timer-titolo">
-        MR.BURN · OPERA NON ANCORA NATA
-    </div>
-
-    <div class="timer-messaggio">
-        ${adozioneAnticipata
-            ? "PUOI ACQUISTARLA SUBITO!"
-            : "NON ANCORA DISPONIBILE"}
+        MR.BURN · COUNTDOWN IN ARRIVO
     </div>
 
     <div class="timer-giorno">
-        NASCITA TRA ${giorni} GIORNI
-    </div>
-
-    <div class="timer-messaggio">
-        ${adozioneAnticipata
-            ? "I 30 GIORNI DI VITA INIZIERANNO SOLO DALLA NASCITA."
-            : "TORNA ALLA DATA DI NASCITA PER SCOPRIRE L'OPERA."}
+        PARTENZA DEL COUNTDOWN TRA ${giorni} GIORNI
     </div>
 `;
+
 
             timer.classList.remove("giorno-zero", "scaduto");
             timer.classList.add("non-disponibile");
