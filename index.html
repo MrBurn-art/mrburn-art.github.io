@@ -1086,6 +1086,55 @@ header.hero {
 
 }
 
+/* =================================
+   MR.BURN - NAVIGAZIONE CATALOGO
+================================= */
+
+.navigazione-catalogo {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1000px;
+    margin: 20px auto 35px;
+    padding: 0 15px;
+}
+
+.categoria-btn {
+    background: #1c1c1a;
+    color: #eeeeea;
+    border: 1px solid #62574d;
+    padding: 15px 24px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transition: 0.25s;
+}
+
+.categoria-btn:hover,
+.categoria-btn.attiva {
+    background: #b94331;
+    border-color: #b94331;
+    color: white;
+}
+
+.messaggio-categoria {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #aaa39a;
+    padding: 35px 15px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .categoria-btn {
+        flex: 1 1 40%;
+        padding: 14px 8px;
+        font-size: 12px;
+    }
+}
+
+        
     </style>
 
 </head>
@@ -1151,22 +1200,52 @@ header.hero {
 
 </div>
 
+
+<!-- ===================================================== -->
+<!-- NAVIGAZIONE CATALOGO MR.BURN                         -->
+<!-- ===================================================== -->
+
+<nav class="navigazione-catalogo" aria-label="Categorie opere">
+
+    <button class="categoria-btn attiva" data-filtro="in_vendita">
+        IN VENDITA
+    </button>
+
+    <button class="categoria-btn" data-filtro="in_arrivo">
+        IN ARRIVO
+    </button>
+
+    <button class="categoria-btn" data-filtro="adottata">
+        ADOTTATE
+    </button>
+
+    <button class="categoria-btn" data-filtro="bruciata">
+        BRUCIATE
+    </button>
+
+</nav>
+
 <!-- ===================================================== -->
 <!-- CATALOGO                                              -->
 <!-- ===================================================== -->
 
 <main class="catalogo" id="catalogo">
+```
+
+**Attenzione:** non cancellare il resto del catalogo. Devi sostituire soltanto quelle righe iniziali.
+
+Quando hai fatto, scrivimi FATTO. Poi assegneremo le categorie alle opere. 🔥
   
 
     <!-- ================================================= -->
     <!-- OPERA    x riattivare devi rimuovere style="display: none;"-->
     <!-- ================================================= -->
 
-    <article
-        class="prodotto"
-        data-inizio="2026-11-16"
-   
-    >
+<article
+    class="prodotto"
+    data-stato="in_vendita"
+    data-inizio="2026-11-16"
+>
  
      <img
     class="foto-prodotto"
@@ -1246,6 +1325,7 @@ header.hero {
 
 <article
     class="prodotto"
+    data-stato="in_arrivo"
     data-inizio="2026-12-17"
     data-adozione-anticipata="true"
 >
@@ -1327,6 +1407,7 @@ header.hero {
 
 <article
     class="prodotto"
+    data-stato="in_arrivo"
     data-inizio="2027-01-10"
     data-adozione-anticipata="true"
 >
@@ -1404,6 +1485,7 @@ header.hero {
 
 <article
     class="prodotto"
+    data-stato="in_arrivo"
     data-inizio="2027-02-12"
     data-adozione-anticipata="true"
 >
@@ -1482,6 +1564,7 @@ header.hero {
 
 <article
     class="prodotto"
+    data-stato="in_arrivo"
     data-inizio="2027-03-13"
     data-adozione-anticipata="true"
 >
@@ -1560,6 +1643,7 @@ header.hero {
 
 <article
     class="prodotto"
+    data-stato="in_arrivo"
     data-inizio="2027-04-13"
     data-adozione-anticipata="true"
 >
@@ -1639,6 +1723,7 @@ header.hero {
 
 <article
     class="prodotto"
+    data-stato="in_arrivo"
     data-inizio="2027-05-15"
     data-adozione-anticipata="true"
 >
@@ -1716,7 +1801,7 @@ header.hero {
 <!-- ================================================= -->
 
 
-<article class="prodotto opera-cenere">
+<article class="prodotto opera-cenere" data-stato="bruciata">
 
     <!-- TITOLO SEZIONE OPERE BRUCIATE -->
 
@@ -2773,8 +2858,6 @@ setInterval(
     1000
 );
 
-
-/*
 /*
 ===========================================================
  ZOOM FOTO - TUTTE LE IMMAGINI
@@ -2848,8 +2931,86 @@ if (zoomFoto && immagineZoom && chiudiZoom) {
 
     console.error("MR.BURN: elementi HTML dello zoom mancanti.");
 }
-</script>
 
+/* =========================================
+   MR.BURN - NAVIGAZIONE CATEGORIE
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const pulsanti = document.querySelectorAll(".categoria-btn");
+    const catalogo = document.getElementById("catalogo");
+
+    if (!catalogo || pulsanti.length === 0) {
+        console.error("MR.BURN: catalogo o pulsanti mancanti.");
+        return;
+    }
+
+    const opere = catalogo.querySelectorAll(
+        ":scope > article.prodotto"
+    );
+
+    const messaggio = document.createElement("p");
+    messaggio.className = "messaggio-categoria";
+    messaggio.style.display = "none";
+
+    catalogo.appendChild(messaggio);
+
+    function mostraCategoria(categoria) {
+
+        let visibili = 0;
+
+        opere.forEach(function (opera) {
+
+            const mostra = opera.dataset.stato === categoria;
+
+            opera.style.display = mostra ? "" : "none";
+
+            if (mostra) visibili++;
+
+        });
+
+        pulsanti.forEach(function (pulsante) {
+
+            pulsante.classList.toggle(
+                "attiva",
+                pulsante.dataset.filtro === categoria
+            );
+
+        });
+
+        const messaggi = {
+            in_arrivo: "Nuove opere stanno per nascere.",
+            in_vendita: "Queste opere hanno già iniziato il loro conto alla rovescia.",
+            adottata: "Queste opere hanno trovato una nuova casa.",
+            bruciata: "Qui trovi le opere che hanno attraversato il fuoco."
+        };
+
+        if (visibili === 0) {
+            messaggio.textContent = messaggi[categoria] || "";
+            messaggio.style.display = "block";
+        } else {
+            messaggio.style.display = "none";
+        }
+
+    }
+
+    pulsanti.forEach(function (pulsante) {
+
+        pulsante.addEventListener("click", function () {
+
+            mostraCategoria(pulsante.dataset.filtro);
+
+        });
+
+    });
+
+    mostraCategoria("in_vendita");
+
+});
+
+    
+</script>
 
 </body>
 
