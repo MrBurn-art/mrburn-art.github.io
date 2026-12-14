@@ -1200,12 +1200,13 @@ header.hero {
 }
 
 .etichetta-sconto {
-    background: #b94331;
-    color: white;
-    padding: 5px 9px;
-    font-size: 11px;
+    display: block;
+    width: fit-content;
+    margin-top: 8px;
+    color: #70b987;
+    font-size: 12px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
         
     </style>
@@ -2747,14 +2748,17 @@ prodotti.forEach(function(prodotto) {
 
         const prezzoScontato = prezzoPieno * 0.70;
 
-        prezzo.innerHTML = `
-            <span class="prezzo-originale">
-                € ${prezzoPieno.toFixed(2).replace(".", ",")}
-            </span>
-            <span class="prezzo-scontato">
-                € ${prezzoScontato.toFixed(2).replace(".", ",")}
-            </span>
-        `;
+    prezzo.innerHTML = `
+    <span class="prezzo-originale">
+        € ${prezzoPieno.toFixed(2).replace(".", ",")}
+    </span>
+    <span class="prezzo-scontato">
+        € ${prezzoScontato.toFixed(2).replace(".", ",")}
+    </span>
+    <span class="etichetta-sconto">
+        ↓ 30% DI SCONTO
+    </span>
+`;
 
     }
 
