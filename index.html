@@ -2736,13 +2736,13 @@ prodotti.forEach(function(prodotto) {
 
     let prezzoPieno = 0;
 
-    if (formato === "33x48") {
-        prezzoPieno = cornice ? 115 : 100;
-    }
+if (formato === "33x48") {
+    prezzoPieno = 115;
+}
 
-    if (formato === "50x70") {
-        prezzoPieno = cornice ? 170 : 150;
-    }
+if (formato === "50x70") {
+    prezzoPieno = 165;
+}
 
     const dataInizio = new Date(
         prodotto.dataset.inizio + "T00:00:00"
