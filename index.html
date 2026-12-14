@@ -2710,6 +2710,55 @@ function aggiornaCatalogo() {
     const prodotti = document.querySelectorAll(".prodotto");
     const adesso = new Date();
 
+    // ========================================
+// MR.BURN - GESTIONE PREZZI ANTICIPATI
+// ========================================
+
+prodotti.forEach(function(prodotto) {
+
+    const prezzo = prodotto.querySelector(".prezzo");
+
+    if (!prezzo || !prodotto.dataset.formato) return;
+
+    const formato = prodotto.dataset.formato;
+    const cornice = prodotto.dataset.cornice === "true";
+
+    let prezzoPieno = 0;
+
+    if (formato === "33x48") {
+        prezzoPieno = cornice ? 115 : 100;
+    }
+
+    if (formato === "50x70") {
+        prezzoPieno = cornice ? 170 : 150;
+    }
+
+    const dataInizio = new Date(
+        prodotto.dataset.inizio + "T00:00:00"
+    );
+
+    const countdownPartito = adesso >= dataInizio;
+
+    if (countdownPartito) {
+
+        prezzo.innerHTML = `€ ${prezzoPieno.toFixed(2).replace(".", ",")}`;
+
+    } else {
+
+        const prezzoScontato = prezzoPieno * 0.70;
+
+        prezzo.innerHTML = `
+            <span class="prezzo-originale">
+                € ${prezzoPieno.toFixed(2).replace(".", ",")}
+            </span>
+            <span class="prezzo-scontato">
+                € ${prezzoScontato.toFixed(2).replace(".", ",")}
+            </span>
+        `;
+
+    }
+
+});
     prodotti.forEach(function(prodotto) {
 
         const dataInizio = new Date(
