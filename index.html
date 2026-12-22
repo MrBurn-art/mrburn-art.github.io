@@ -2034,27 +2034,29 @@ Spedizione tracciata.
 
     <!-- INFORMAZIONI OPERA SELEZIONATA -->
 
-  <div class="contenuto contenuto-cenere">
-        <h2 id="titoloOperaCenere"></h2>
-      <div class="linea-info-cenere"></div>
 
- 
+<div class="contenuto contenuto-cenere">
 
-        <div
-            class="data"
-            id="nascitaOperaCenere"
-        >
-            Data di nascita: 01/10/2026
+    <h2 id="titoloOperaCenere"></h2>
+
+    <div class="linea-info-cenere"></div>
+
+    <div class="date-opera-cenere">
+
+        <div class="data-nascita-cenere">
+            <span>DATA DI NASCITA</span>
+            <strong id="nascitaOperaCenere"></strong>
         </div>
 
-        <div
-            class="data"
-            id="morteOperaCenere"
-        >
-            Data di morte: 01/11/2026
+        <div class="data-morte-cenere">
+            <span>DATA DI MORTE</span>
+            <strong id="morteOperaCenere"></strong>
         </div>
-   
+
     </div>
+
+</div>
+
 
 </article>
 
@@ -2209,13 +2211,56 @@ Spedizione tracciata.
 
 .linea-opere {
     margin: 15px auto;
-}
 .vantaggio-anticipato {
     color: #e47761;
     font-weight: bold;
     letter-spacing: 1.5px;
     margin: 18px 0 !important;
 }
+
+/* DATE OPERE BRUCIATE */
+
+.date-opera-cenere {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    padding: 18px 10px;
+    background: #171614;
+    border: 1px solid #49443d;
+}
+
+.data-nascita-cenere,
+.data-morte-cenere {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.data-nascita-cenere span,
+.data-morte-cenere span {
+    color: #99938c;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.data-nascita-cenere strong {
+    color: #eeeeea;
+    font-size: 16px;
+}
+
+.data-morte-cenere strong {
+    color: #d34b37;
+    font-size: 16px;
+}
+
+@media (max-width: 400px) {
+    .date-opera-cenere {
+        gap: 15px;
+    }
+}
+
 
 </style>
 
@@ -2327,11 +2372,9 @@ function mostraOperaCenere(indice) {
 
     // DATE
 
-    nascitaOperaCenere.textContent =
-        "Data di nascita: " + opera.nascita;
+     nascitaOperaCenere.textContent = opera.nascita;
 
-    morteOperaCenere.textContent =
-        "Data di morte: " + opera.morte;
+    morteOperaCenere.textContent = opera.morte;
 
 
     // CONTATORE
